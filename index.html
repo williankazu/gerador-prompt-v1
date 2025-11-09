@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Prompts - Apps Frontend & Backend</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header-gradient">
+        <div class="container">
+            <h1 class="title is-1 has-text-white has-text-centered">
+                <i class="fas fa-wand-magic-sparkles"></i> 
+                Gerador de Prompts
+            </h1>
+            <p class="subtitle has-text-white has-text-centered">
+                Crie prompts perfeitos para desenvolvimento de aplicativos Frontend & Backend
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="columns is-multiline">
+            <!-- Card 1: Informações Básicas -->
+            <div class="col-12 column is-full">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="icon-box" style="background: var(--pastel-pink);">
+                            <i class="fas fa-lightbulb" style="color: #D5006D;"></i>
+                        </div>
+                        <h2 class="section-title">
+                            <i class="fas fa-info-circle"></i> Informações Básicas
+                        </h2>
+                        
+                        <div class="field">
+                            <label class="label">Nome do Aplicativo</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" id="appName" placeholder="Ex: Sistema de Gestão de Tarefas">
+                                <span class="icon is-left">
+                                    <i class="fas fa-rocket"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Descrição do Projeto</label>
+                            <div class="control">
+                                <textarea class="textarea" id="description" rows="3" placeholder="Descreva brevemente o que seu aplicativo faz..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Tipo de Aplicação</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="appType">
+                                        <option>Web App (SPA)</option>
+                                        <option>Progressive Web App (PWA)</option>
+                                        <option>Landing Page</option>
+                                        <option>Dashboard/Admin</option>
+                                        <option>E-commerce</option>
+                                        <option>Blog/CMS</option>
+                                        <option>Aplicativo Full-stack</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Frontend -->
+            <div class="column is-half-tablet is-full-mobile">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="icon-box" style="background: var(--pastel-blue);">
+                            <i class="fas fa-palette" style="color: #0066CC;"></i>
+                        </div>
+                        <h2 class="section-title">
+                            <i class="fas fa-laptop-code"></i> Frontend
+                        </h2>
+
+                        <div class="field">
+                            <label class="label">Framework/Biblioteca</label>
+                            <div class="tags" id="frontendTech">
+                                <span class="tag is-blue" data-value="React">React</span>
+                                <span class="tag is-blue" data-value="Vue.js">Vue.js</span>
+                                <span class="tag is-blue" data-value="Angular">Angular</span>
+                                <span class="tag is-blue" data-value="Svelte">Svelte</span>
+                                <span class="tag is-blue" data-value="Next.js">Next.js</span>
+                                <span class="tag is-blue" data-value="HTML/CSS/JS">HTML/CSS/JS</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Estilo/Design</label>
+                            <div class="tags" id="styling">
+                                <span class="tag is-purple" data-value="Tailwind CSS">Tailwind</span>
+                                <span class="tag is-purple" data-value="Bootstrap">Bootstrap</span>
+                                <span class="tag is-purple" data-value="Material-UI">Material-UI</span>
+                                <span class="tag is-purple" data-value="Bulma">Bulma</span>
+                                <span class="tag is-purple" data-value="Sass/SCSS">Sass/SCSS</span>
+                                <span class="tag is-purple" data-value="Styled Components">Styled Components</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Funcionalidades Frontend</label>
+                            <div class="control">
+                                <textarea class="textarea" id="frontendFeatures" rows="3" placeholder="Ex: Autenticação, Dark mode, Filtros, Animações..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Backend -->
+            <div class="column is-half-tablet is-full-mobile">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="icon-box" style="background: var(--pastel-green);">
+                            <i class="fas fa-server" style="color: #008B45;"></i>
+                        </div>
+                        <h2 class="section-title">
+                            <i class="fas fa-database"></i> Backend
+                        </h2>
+
+                        <div class="field">
+                            <label class="label">Tecnologia Backend</label>
+                            <div class="tags" id="backendTech">
+                                <span class="tag is-green" data-value="Node.js/Express">Node.js</span>
+                                <span class="tag is-green" data-value="Python/Django">Django</span>
+                                <span class="tag is-green" data-value="Python/Flask">Flask</span>
+                                <span class="tag is-green" data-value="PHP/Laravel">Laravel</span>
+                                <span class="tag is-green" data-value="Ruby on Rails">Rails</span>
+                                <span class="tag is-green" data-value="Java/Spring">Spring</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Banco de Dados</label>
+                            <div class="tags" id="database">
+                                <span class="tag is-yellow" data-value="PostgreSQL">PostgreSQL</span>
+                                <span class="tag is-yellow" data-value="MySQL">MySQL</span>
+                                <span class="tag is-yellow" data-value="MongoDB">MongoDB</span>
+                                <span class="tag is-yellow" data-value="Firebase">Firebase</span>
+                                <span class="tag is-yellow" data-value="SQLite">SQLite</span>
+                                <span class="tag is-yellow" data-value="Redis">Redis</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Funcionalidades Backend</label>
+                            <div class="control">
+                                <textarea class="textarea" id="backendFeatures" rows="3" placeholder="Ex: API REST, Autenticação JWT, Upload de arquivos..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Recursos Adicionais -->
+            <div class="column is-full">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="icon-box" style="background: var(--pastel-orange);">
+                            <i class="fas fa-star" style="color: #FF6B35;"></i>
+                        </div>
+                        <h2 class="section-title">
+                            <i class="fas fa-puzzle-piece"></i> Recursos Adicionais
+                        </h2>
+
+                        <div class="columns is-multiline">
+                            <div class="column is-half">
+                                <div class="field">
+                                    <label class="label">Autenticação</label>
+                                    <div class="tags" id="auth">
+                                        <span class="tag is-pink" data-value="JWT">JWT</span>
+                                        <span class="tag is-pink" data-value="OAuth 2.0">OAuth</span>
+                                        <span class="tag is-pink" data-value="Session-based">Session</span>
+                                        <span class="tag is-pink" data-value="Firebase Auth">Firebase</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="column is-half">
+                                <div class="field">
+                                    <label class="label">Deploy/Hospedagem</label>
+                                    <div class="tags" id="hosting">
+                                        <span class="tag is-orange" data-value="Vercel">Vercel</span>
+                                        <span class="tag is-orange" data-value="Netlify">Netlify</span>
+                                        <span class="tag is-orange" data-value="Heroku">Heroku</span>
+                                        <span class="tag is-orange" data-value="AWS">AWS</span>
+                                        <span class="tag is-orange" data-value="Docker">Docker</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Requisitos Especiais</label>
+                            <div class="control">
+                                <textarea class="textarea" id="specialRequirements" rows="2" placeholder="Ex: Responsivo, PWA, Suporte offline, Internacionalização..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="column is-full has-text-centered">
+                <div class="button-group" style="justify-content: center;">
+                    <button class="button is-primary is-large" onclick="generatePrompt()">
+                        <span class="icon">
+                            <i class="fas fa-magic"></i>
+                        </span>
+                        <span>Gerar Prompt</span>
+                    </button>
+                    
+                    <button class="button is-info is-large" onclick="clearForm()">
+                        <span class="icon">
+                            <i class="fas fa-eraser"></i>
+                        </span>
+                        <span>Limpar Tudo</span>
+                    </button>
+                    
+                    <button class="button is-success is-large" onclick="savePrompt()">
+                        <span class="icon">
+                            <i class="fas fa-save"></i>
+                        </span>
+                        <span>Salvar Prompt</span>
+                    </button>
+                </div>
+                
+                <div class="button-group" style="justify-content: center; margin-top: 1rem;">
+                    <div class="file-input-wrapper">
+                        <button class="button is-warning">
+                            <span class="icon">
+                                <i class="fas fa-file-import"></i>
+                            </span>
+                            <span>Importar</span>
+                        </button>
+                        <input type="file" id="importFile" accept=".xlsx,.csv,.json" onchange="importFile(event)">
+                    </div>
+                    
+                    <div class="dropdown" id="exportDropdown">
+                        <div class="dropdown-trigger">
+                            <button class="button is-link" onclick="toggleExportMenu()">
+                                <span class="icon">
+                                    <i class="fas fa-file-export"></i>
+                                </span>
+                                <span>Exportar</span>
+                                <span class="icon is-small">
+                                    <i class="fas fa-angle-down"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="dropdown-menu" role="menu">
+                            <div class="dropdown-content">
+                                <a class="dropdown-item" onclick="exportToExcel()">
+                                    <span class="icon"><i class="fas fa-file-excel"></i></span>
+                                    Exportar para Excel
+                                </a>
+                                <a class="dropdown-item" onclick="exportToCSV()">
+                                    <span class="icon"><i class="fas fa-file-csv"></i></span>
+                                    Exportar para CSV
+                                </a>
+                                <a class="dropdown-item" onclick="exportToPDF()">
+                                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                                    Exportar para PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Prompts Salvos -->
+            <div class="column is-full">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="level is-mobile">
+                            <div class="level-left">
+                                <h2 class="section-title">
+                                    <i class="fas fa-list"></i> Prompts Salvos
+                                </h2>
+                            </div>
+                            <div class="level-right">
+                                <div class="stats-box" style="padding: 0.5rem 1rem; display: inline-block;">
+                                    <span class="stats-number" style="font-size: 1.5rem;" id="promptCount">0</span>
+                                    <span style="color: #666;"> prompts</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="promptsList">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>Nenhum prompt salvo ainda</p>
+                                <p class="is-size-7 has-text-grey">Crie e salve seu primeiro prompt acima!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div class="column is-full">
+                <div class="card spray-border">
+                    <div class="card-content">
+                        <div class="level is-mobile">
+                            <div class="level-left">
+                                <h2 class="section-title">
+                                    <i class="fas fa-file-alt"></i> Seu Prompt Gerado
+                                </h2>
+                            </div>
+                            <div class="level-right">
+                                <button class="button is-small is-info" onclick="copyPrompt()">
+                                    <span class="icon">
+                                        <i class="fas fa-copy"></i>
+                                    </span>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="output">
+                            <p class="has-text-grey-light has-text-centered pulse">
+                                <i class="fas fa-arrow-up"></i> Preencha os campos acima e clique em "Gerar Prompt"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="modal" id="editModal">
+        <div class="modal-background" onclick="closeEditModal()"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title has-text-white">
+                    <i class="fas fa-edit"></i> Editar Prompt
+                </p>
+                <button class="delete" aria-label="close" onclick="closeEditModal()"></button>
+            </header>
+            <section class="modal-card-body">
+                <div class="field">
+                    <label class="label">Nome do Aplicativo</label>
+                    <input class="input" type="text" id="editAppName">
+                </div>
+                <div class="field">
+                    <label class="label">Descrição</label>
+                    <textarea class="textarea" id="editDescription" rows="3"></textarea>
+                </div>
+                <div class="field">
+                    <label class="label">Prompt Completo</label>
+                    <textarea class="textarea" id="editPromptText" rows="10"></textarea>
+                </div>
+            </section>
+            <footer class="modal-card-foot" style="justify-content: space-between;">
+                <button class="button is-success" onclick="updatePrompt()">
+                    <span class="icon"><i class="fas fa-check"></i></span>
+                    <span>Salvar Alterações</span>
+                </button>
+                <button class="button" onclick="closeEditModal()">Cancelar</button>
+            </footer>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: transparent; margin-top: 3rem;">
+        <div class="content has-text-centered">
+            <p style="color: #666;">
+                <strong>Gerador de Prompts</strong> - Criado com 💜 usando Bulma
+            </p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
